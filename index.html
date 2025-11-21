@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jensen Decors — Complete Website</title>
+<style>
+body{font-family:Poppins;margin:0;background:#f5f5f5;color:#333; background-color: grey;}
+header{padding:20px 50px;background:#fff;position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd}
+nav ul{display:flex;list-style:none;gap:25px}
+nav ul li a{text-decoration:none;color:#333;font-weight:500}
+section{padding:70px 10%}
+h2{text-align:center;margin-bottom:40px;color:#333;font-size:32px;font-weight:600}
+.category-box,.product-box{background:#fff;padding:20px;border-radius:12px;border:1px solid #ddd;box-shadow:0 3px 10px rgba(0,0,0,0.06)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px}
+.grid img{width:100%;height:200px;object-fit:cover;border-radius:10px}
+button{padding:10px 20px;border:none;border-radius:6px;background:#3b51af;color:white;cursor:pointer}
+#compareTable td,#compareTable th{border:1px solid #ccc;padding:10px}
+#compareTable{border-collapse:collapse;width:100%;margin-top:30px;background:white}
+
+/* MOBILE NAVIGATION */
+.menu-btn {
+  display: none;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  nav ul {
+    display: none;
+    flex-direction: column;
+    background: #fff;
+    width: 100%;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  }
+  nav ul.show {
+    display: flex;
+  }
+  .menu-btn {
+    display: block;
+  }
+}
+</style>
+
+
+</head>
+<body>
+<header>
+  <div class="logo" style="font-size:26px;font-weight:700;">Jensen Decors <img src="image/p8.jpg" width="40px"></div>
+
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+  <nav>
+    <ul id="navMenu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section id="home">
+<h2>Welcome to Jensen Decors</h2> <img src="image/p9.jpg" style="width: 95%;">
+<p style="text-align:center;max-width:600px;margin:auto;font-size:18px;">Modern luxury wall decorative products for homes, offices and interior spaces.</p>
+</section>
+<section id="categories">
+<h2>Categories</h2>
+<div class="grid">
+<div class="category-box"><img src="image/P1..JPG"/><h3>Metal Wall Art</h3><ul><li>Modern Metal</li><li>Golden Metal Art</li><li>3D Metal Panels</li></ul></div>
+<div class="category-box"><img src="image/p4.jpg"/><h3>Wallpapers</h3><ul><li>Textured Wallpapers</li><li>Vinyl Wallpapers</li><li>3D Wallpapers</li></ul></div>
+<div class="category-box"><img src="https://images.pexels.com/photos/415314/pexels-photo-415314.jpeg"/><h3>Photo Frame Art</h3><ul><li>Glass Frames</li><li>Canvas Frames</li><li>Modern Frame Sets</li></ul></div>
+<div class="category-box"><img src="image/P2.JPG"/><h3>Mirror Art</h3><ul><li>LED Mirrors</li><li>Round Luxury Mirrors</li><li>Designer Mirrors</li></ul></div>
+<div class="category-box"><img src="https://images.pexels.com/photos/706137/pexels-photo-706137.jpeg"/><h3>Wall Shelves</h3><ul><li>Floating Shelves</li><li>Wooden Shelves</li><li>Geometric Shelves</li></ul></div>
+<div class="category-box"><img src="image/p3.jpg"/><h3>Wall Mounted Animals</h3><ul><li>Resin Animals</li><li>Metal Animal Heads</li><li>Wood Sculptures</li></ul></div>
+</div>
+</section>
+<section id="products">
+<h2>Products</h2>
+<select id="brandFilter" style="padding:10px;border-radius:6px;margin-bottom:20px;"><option value="all">All Brands</option><option value="DecoCraft">DecoCraft</option><option value="WallMaster">WallMaster</option><option value="LuxEdge">LuxEdge</option><option value="UrbanFrames">UrbanFrames</option><option value="MirrorX">MirrorX</option><option value="Shelvy">Shelvy</option></select>
+<div class="grid" id="productGrid"></div>
+<table id="compareTable" style="display:none;"></table>
+</section>
+<section id="contact">
+<h2>Contact Us</h2>
+<form id="contactForm" onsubmit="return validateForm()" style="max-width:400px;margin:auto;text-align:center;"> 
+  
+  <input 
+    type="text"
+    id="nameInput"
+    placeholder="Enter your name"
+    style="width:100%;padding:12px;border:1px solid #ccc;border-radius:6px;font-size:16px;margin-bottom:10px;"
+    required
+  >
+  <p id="nameError" style="color:red;font-size:14px;display:none;margin-top:-5px;margin-bottom:10px;">
+    Please enter your name.
+  </p>
+
+  <input 
+    type="email" 
+    id="emailInput" 
+    placeholder="Enter your email" 
+    style="width:100%;padding:12px;border:1px solid #ccc;border-radius:6px;font-size:16px;"
+    required
+  >
+
+  <p id="emailError" style="color:red;font-size:14px;display:none;margin-top:5px;">
+    Please enter a valid email address.
+  </p>
+
+  <!-- NEW TEXTAREA FIELD -->
+  <textarea
+    id="messageInput"
+    placeholder="Write here..."
+    style="width:100%;height:120px;padding:12px;border:1px solid #ccc;border-radius:6px;font-size:16px;margin-top:10px;"
+    required
+  ></textarea>
+
+  <p id="messageError" style="color:red;font-size:14px;display:none;margin-top:5px;">
+    Please enter a message.
+  </p>
+
+  <button type="submit" style="margin-top:15px;">Submit</button>
+</form>
+</section>
+
+
+<script>
+function toggleMenu() {
+  document.getElementById("navMenu").classList.toggle("show");
+}
+</script>
+
+<script>
+const products=[{title:"Modern Metal Panel",brand:"DecoCraft",price:150,img:"https://images.pexels.com/photos/271816/pexels-photo-271816.jpeg",desc:"Premium metal art.",doc:"metal1.docx"},{title:"Golden Metal Art",brand:"LuxEdge",price:220,img:"https://images.pexels.com/photos/7319175/pexels-photo-7319175.jpeg",desc:"Golden luxury art.",doc:"metal2.docx"},{title:"Textured Wallpaper",brand:"WallMaster",price:80,img:"",desc:"High-end texture.",doc:"wall1.docx"},{title:"Canvas Frame Set",brand:"UrbanFrames",price:120,img:"https://images.pexels.com/photos/667838/pexels-photo-667838.jpeg",desc:"Modern frame set.",doc:"frame1.docx"},{title:"LED Mirror",brand:"MirrorX",price:260,img:"https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg",desc:"LED modern mirror.",doc:"mirror1.docx"}];
+function renderProducts(){let brand=document.getElementById('brandFilter').value;let box=document.getElementById('productGrid');box.innerHTML="";products.filter(p=>brand==='all'||p.brand===brand).forEach((p,i)=>{box.innerHTML+=`<div class='product-box'><img src='${p.img}'/><h3>${p.title}</h3><p>${p.brand}</p><p>Rs ${p.price}</p><button onclick="addCompare(${i})">Compare</button><a href='${p.doc}' download><button style='background:#666;margin-left:10px;'>Download Doc</button></a></div>`;});}
+renderProducts();
+document.getElementById('brandFilter').onchange=renderProducts;
+let compareList=[];
+function addCompare(i){if(compareList.length>=4)return alert("Max 4 items!");compareList.push(products[i]);updateCompare();}
+function updateCompare(){if(compareList.length<2){document.getElementById('compareTable').style.display='none';return;}let table=document.getElementById('compareTable');table.style.display="table";table.innerHTML="<tr><th>Product</th><th>Brand</th><th>Price</th></tr>";compareList.forEach(p=>{table.innerHTML+=`<tr><td>${p.title}</td><td>${p.brand}</td><td>Rs ${p.price}</td></tr>`;});}
+function initMap(){let loc={lat:24.8607,lng:67.0011};new google.maps.Map(document.getElementById('map'),{zoom:14,center:loc});}
+</script>
+
+<script> 
+
+function validateForm() {
+  const name = document.getElementById("nameInput").value.trim();
+  const nameError = document.getElementById("nameError");
+  const nameInput = document.getElementById("nameInput");
+
+  const email = document.getElementById("emailInput").value.trim();
+  const emailError = document.getElementById("emailError");
+  const emailInput = document.getElementById("emailInput");
+
+  const message = document.getElementById("messageInput").value.trim();
+  const messageError = document.getElementById("messageError");
+  const messageInput = document.getElementById("messageInput");
+
+  let valid = true;
+
+  // NAME VALIDATION
+  if (name === "") {
+    nameError.style.display = "block";
+    nameInput.style.border = "1px solid red";
+    valid = false;
+  } else {
+    nameError.style.display = "none";
+    nameInput.style.border = "1px solid #0a0";
+  }
+
+  // EMAIL VALIDATION
+  const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!pattern.test(email)) {
+    emailError.style.display = "block";
+    emailInput.style.border = "1px solid red";
+    valid = false;
+  } else {
+    emailError.style.display = "none";
+    emailInput.style.border = "1px solid #0a0";
+  }
+
+  // MESSAGE VALIDATION
+  if (message === "") {
+    messageError.style.display = "block";
+    messageInput.style.border = "1px solid red";
+    valid = false;
+  } else {
+    messageError.style.display = "none";
+    messageInput.style.border = "1px solid #0a0";
+  }
+
+  if (!valid) return false;
+  
+  alert("Form submitted successfully!");
+  return true;
+}
+</script>
+<section>
+    <h2>Address</h2>
+<script>
+
+function initMap() {
+  const karachi = { lat: 24.8607, lng: 67.0011 };
+
+  const map = new google.maps.Map(document.getElementById("map"), {
+    zoom: 13,
+    center: karachi,
+  });
+
+  new google.maps.Marker({
+    position: karachi,
+    map: map,
+    title: "Jensen Decors — Karachi, Pakistan",
+  });
+}
+</script>
+
+<script src="https://maps.googleapis.com/maps/api/js?key=&callback=initMap" async defer></script>
+<div id="map" style="width:100%;height:350px;background:#ccc;margin-top:40px;border-radius:10px;"></div>
+</section>
+
+
+<footer style="background:#222;color:white;text-align:center;padding:25px;margin-top:50px;">
+  <p style="margin:0;font-size:18px;">© 2025 Jensen Decors — All Rights Reserved</p>
+  <p style="margin-top:5px;font-size:15px;">
+    Karachi, Pakistan • Email: info@jensen.com • Phone: +92-300-1234567
+  </p>
+</footer>
+
+
+
+
+</body>
+</html>
